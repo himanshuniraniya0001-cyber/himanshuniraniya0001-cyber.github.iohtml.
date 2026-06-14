@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 Hemant Verma 💘</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+height:100vh;overflow:hidden;
+display:flex;justify-content:center;align-items:center;
+background:linear-gradient(-45deg,#ff4d6d,#ff8fab,#ffc2d1,#ff5d8f);
+background-size:400% 400%;
+animation:bg 8s ease infinite;
+}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+color:white;
+max-width:850px;
+width:90%;
+box-shadow:0 0 30px rgba(255,255,255,.3);
+}
+
+.name{
+font-size:80px;
+font-weight:900;
+text-shadow:0 0 15px white,0 0 30px hotpink;
+}
+
+.question{font-size:30px;margin:20px 0}
+
+button{
+padding:14px 30px;
+font-size:22px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:bold;
+}
+
+#yes{background:white;color:#ff4d6d}
+#no{position:absolute;background:#222;color:white}
+
+#message{
+display:none;
+margin-top:25px;
+font-size:30px;
+font-weight:bold;
+}
+
+.heart,.rose{
+position:absolute;
+font-size:30px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+from{transform:translateY(-100px)}
+to{transform:translateY(110vh)}
+}
+
+@media(max-width:768px){
+.name{font-size:42px}
+.question{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="name">👑💘 HEMANT VERMA 💘👑</div>
+
+<div class="question">
+🥺🌹 Will You Be Mine Forever? 🌹🥺
+</div>
+
+<div style="position:relative;height:120px">
+<button id="yes" onclick="acceptLove()">YES 😍</button>
+<button id="no">NO 😜</button>
+</div>
+
+<div id="message">
+💖 YAYYYY!!! 💖<br>
+🥰 You Made My Day 🥰<br>
+🌹 Forever Together 🌹
+</div>
+
+<p style="margin-top:20px">✨ Made With Love By Hemant Verma ✨</p>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",()=>{
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-100);
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
+
+function rain(symbol,count){
+for(let i=0;i<count;i++){
+let e=document.createElement("div");
+e.className=symbol==="🌹"?"rose":"heart";
+e.innerHTML=symbol;
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),5000);
+}
+}
+
+function acceptLove(){
+document.getElementById("message").style.display="block";
+rain("❤️",120);
+rain("🌹",60);
+}
+</script>
+
+</body>
+</html>
